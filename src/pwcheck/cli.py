@@ -1,43 +1,22 @@
 import getpass
-import hashlib
+import sys
 
-import requests
-
-
-def sha1_upper(s: str) -> str:
-    return hashlib.sha1(s.encode("utf-8")).hexdigest().upper()
-
-
-def query_range(prefix: str) -> str:
-    url = f"https://api.pwnedpasswords.com/range/{prefix}"
-    response = requests.get(url, headers={"User-Agent": "pwcheck"}, timeout=5)
-    return response.text
-
-
-def find_count(suffix: str, body: str) -> int:
-    for line in body.splitlines():
-        hash_suffix, count = line.split(":", 1)
-        if hash_suffix == suffix:
-            return int(count)
-
-    return 0
+from pwcheck.hibp import HIBPError, PwnedPasswordsClient
 
 
 def main() -> None:
-    pw = getpass.getpass("Gib das zu testende Passwort ein: ")
+    password = getpass.getpass("Password to check (input is hidden): ")
 
-    digest = sha1_upper(pw)
-    prefix = digest[:5]
-    suffix = digest[5:]
+    try:
+        count = PwnedPasswordsClient().pwned_count(password)
+    except HIBPError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        sys.exit(3)
 
-    body = query_range(prefix)
-
-    count = find_count(suffix, body)
     if count > 0:
-        print(f" Das Passwort kam {count} Mal vor.")
-
+        print(f"Pwned! This password appeared {count:,} times in known data breaches.")
     else:
-        print("Passwort nicht gefunden.")
+        print("Not found in the Pwned Passwords database.")
 
 
 if __name__ == "__main__":
