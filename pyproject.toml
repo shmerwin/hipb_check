@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
@@ -8,7 +8,22 @@ dynamic = ["version"]
 description = "Check passwords against the Have I Been Pwned Pwned Passwords API using k-anonymity."
 readme = "README.md"
 requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "shmerwin" }]
+keywords = ["password", "security", "haveibeenpwned", "hibp", "k-anonymity", "cli"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Typing :: Typed",
+]
 dependencies = ["requests>=2.31"]
 
 [project.optional-dependencies]
@@ -23,6 +38,7 @@ dev = [
 
 [project.urls]
 Repository = "https://github.com/shmerwin/hipb_check"
+Issues = "https://github.com/shmerwin/hipb_check/issues"
 
 [project.scripts]
 pwcheck = "pwcheck.cli:main"
