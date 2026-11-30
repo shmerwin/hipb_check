@@ -10,7 +10,7 @@ def query_range(prefix):
     url = f"https://api.pwnedpasswords.com/range/{prefix}"
     response = requests.get(
         url,
-        headers={"User-Agent": "hibp-checkk"},
+        headers={"User-Agent": "pwcheck"},
         timeout=5
     )
     return response.text  
